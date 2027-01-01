@@ -446,3 +446,5 @@ p.insight{margin:18px 0 0;padding:0;border:0;background:none;font-size:17px;line
   .f5-syms{grid-column:1/-1;order:3;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
   .f5-sym{flex:0 0 auto;scroll-snap-align:start}
 }
+.ai-pitch{margin-top:18px;font-size:17px;line-height:1.55;color:#dfe6f3;max-width:520px}
+.night .ai-link{display:inline-flex;margin-top:16px;min-height:44px;align-items:center;color:var(--gold);font-weight:600}

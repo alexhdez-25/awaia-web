@@ -414,6 +414,11 @@
     });
   }
 
+  // Enlaces que preseleccionan un servicio en el formulario
+  document.querySelectorAll("[data-service]").forEach((el) => el.addEventListener("click", () => {
+    const sel = $("#f-service"); if (sel) sel.value = el.dataset.service;
+  }));
+
   // Formulario: abre el correo del visitante con el mensaje ya escrito
   const form = $("#form");
   const notice = $("#notice");
