@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWAIA LLC · Creando futuro</title>
-<meta name="claude:search" content="Sitio web de AWAIA LLC, consultora de IA, datos y FinTech para emprendedores, freelancers y empresas, con servicios en Miami y en remoto. Página de una sola columna con el logo de la empresa, vídeo de presentación, selector de servicios por pestañas, panel de señales IA con demo, simulador de interés compuesto, preguntas frecuentes y formulario de contacto. Estilo minimalista claro tipo Apple con los colores del logo: dorado y azul marino.">
+<meta name="claude:search" content="Sitio web de AWAIA LLC, consultora de IA, datos y FinTech para emprendedores, freelancers y empresas, con servicios en Miami y en remoto. Página de una sola columna con el logo de la empresa, vídeo de presentación, selector de servicios por pestañas, panel de señales IA con demo, simulador de PyME con costos, logística y profit en vivo, simulador de interés compuesto, preguntas frecuentes y formulario de contacto. Estilo minimalista claro tipo Apple con los colores del logo: dorado y azul marino.">
 <meta name="description" content="AWAIA LLC: transformación digital, soporte IT, business analysis, fintech académico y soporte de algo trading. IA como copiloto para convertir datos en decisiones. Miami y remoto.">
 <meta name="theme-color" content="#0b1b33">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=3">
+<link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -28,7 +28,7 @@
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#tecnologia">IA en acción</a>
-      <a href="#simulador">Simulador</a>
+      <a href="#pyme">Simulador PyME</a>
       <a href="#faq">FAQ</a>
       <a href="#contacto">Contacto</a>
       <a class="btn btn-green" href="#contacto">Agenda una llamada</a>
@@ -104,6 +104,7 @@
       <div><span class="tag">SOL-03</span><h3>Business analysis</h3><p>Estrategia comercial y control financiero con datos. Detectamos dónde se escapa el valor y lo convertimos en KPIs accionables.</p></div>
       <ul><li>Procesos, requisitos y roadmap claros</li><li>Dashboards y KPIs que sí se usan</li><li>Asistentes de análisis para perfiles no técnicos</li></ul>
       <p class="chips"><span>KPIs</span><span>Dashboards</span><span>Roadmaps</span><span>Agile</span></p>
+      <a class="link" href="#pyme">Prueba el simulador PyME ›</a>
     </div>
     <div class="tabpanel" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden>
       <div><span class="tag">SOL-04</span><h3>Fintech académico</h3><p>Formación financiera estratégica. Aprende mercados, riesgo y finanzas personales con simulaciones, sin arriesgar capital real.</p></div>
@@ -173,6 +174,68 @@
           </div>
           <p class="note" id="scanMsg" aria-live="polite">Demo ilustrativa con datos ficticios.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pyme" class="section surface">
+  <div class="wrap">
+    <p class="tag">Business analysis · Simulador PyME</p>
+    <h2 class="h-m" style="margin-top:12px">Tu PyME, en modo data-driven.</h2>
+    <p class="lead" style="margin-top:14px">Elige un negocio, ajusta la operación y activa las palancas de datos. Mira en vivo qué pasa con tus costos, tu logística y tu profit, y qué decisión conviene tomar primero.</p>
+
+    <div class="presets" role="group" aria-label="Escenarios de ejemplo">
+      <button type="button" class="preset" data-preset="online" aria-pressed="true">Tienda online</button>
+      <button type="button" class="preset" data-preset="dist" aria-pressed="false">Distribuidora</button>
+      <button type="button" class="preset" data-preset="rest" aria-pressed="false">Restaurante</button>
+    </div>
+
+    <div class="pyme">
+      <form class="pyme-ctl" id="pymeForm" onsubmit="return false">
+        <fieldset>
+          <legend>Tu operación</legend>
+          <label for="p-orders">Pedidos al mes <output id="v-orders"></output><input type="range" id="p-orders" min="100" max="4000" step="50" value="800"></label>
+          <label for="p-ticket">Ticket medio <output id="v-ticket"></output><input type="range" id="p-ticket" min="10" max="600" step="5" value="60"></label>
+          <label for="p-cogs">Costo del producto <output id="v-cogs"></output><input type="range" id="p-cogs" min="20" max="80" step="1" value="52"></label>
+          <label for="p-log">Logística por pedido <output id="v-log"></output><input type="range" id="p-log" min="0" max="60" step="0.5" value="7"></label>
+          <label for="p-fixed">Costos fijos al mes <output id="v-fixed"></output><input type="range" id="p-fixed" min="2000" max="60000" step="500" value="9000"></label>
+        </fieldset>
+        <fieldset class="levers">
+          <legend>Palancas de datos</legend>
+          <label for="p-mkt">Marketing basado en datos <output id="v-mkt"></output><input type="range" id="p-mkt" min="0" max="20" step="1" value="0"></label>
+          <label for="p-acc">Precisión del pronóstico de demanda <output id="v-acc"></output><input type="range" id="p-acc" min="40" max="95" step="1" value="60"></label>
+          <label for="p-route">Optimización de rutas <output id="v-route"></output><input type="range" id="p-route" min="0" max="25" step="1" value="0"></label>
+          <label for="p-auto">Automatización de procesos <output id="v-auto"></output><input type="range" id="p-auto" min="0" max="40" step="1" value="0"></label>
+          <button type="button" class="btn btn-line" id="pReset">Volver a “sin datos”</button>
+        </fieldset>
+        <a class="pyme-sticky" href="#pymeOut"><span>Profit / mes <b id="st-profit">0 USD</b></span><span id="st-delta"></span></a>
+      </form>
+
+      <div class="pyme-out" id="pymeOut" aria-live="polite">
+        <div class="kpis">
+          <div><span>Ingresos / mes</span><b id="m-rev">0</b></div>
+          <div><span>Costos / mes</span><b id="m-cost">0</b></div>
+          <div><span>Profit / mes</span><b id="m-profit" class="gold">0</b></div>
+          <div><span>Margen neto</span><b id="m-margin">0</b></div>
+        </div>
+
+        <h3 class="out-h">Cuenta de resultados</h3>
+        <div class="pl" id="pl"></div>
+
+        <h3 class="out-h">Sin datos vs. con datos</h3>
+        <div class="cmp" id="cmp"></div>
+
+        <div class="insight">
+          <span class="tag">Decisión sugerida</span>
+          <p id="insight">Mueve una palanca de datos para ver qué decisión aporta más.</p>
+          <p class="be" id="be"></p>
+        </div>
+
+        <details class="how">
+          <summary>Cómo lo calculamos</summary>
+          <p>Modelo simplificado con supuestos ilustrativos, no con datos de una empresa real. El marketing basado en datos sube los pedidos en el porcentaje elegido. Con un pronóstico imperfecto se pierde un 12 % del error en merma de inventario. La optimización de rutas reduce el costo logístico en ese porcentaje. La automatización recorta esa fracción del 40 % de los costos fijos que son operativos. “Sin datos” usa las mismas cifras de operación con las palancas en su punto de partida: sin marketing basado en datos, pronóstico al 60 %, sin optimizar rutas y sin automatizar.</p>
+        </details>
       </div>
     </div>
   </div>
@@ -300,7 +363,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=5"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
