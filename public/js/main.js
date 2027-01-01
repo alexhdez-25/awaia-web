@@ -177,7 +177,7 @@
       dist:   { orders: 300, ticket: 420, cogs: 68, log: 35, fixed: 14000 },
       rest:   { orders: 2400, ticket: 28, cogs: 34, log: 1.5, fixed: 26000 },
     };
-    const LEVER_NAMES = { mkt: "marketing basado en datos", acc: "mejorar el pronóstico de demanda", route: "optimizar rutas de reparto", auto: "automatizar procesos" };
+    const LEVER_NAMES = { mkt: "el marketing basado en datos", acc: "un mejor pronóstico de demanda", route: "optimizar las rutas de reparto", auto: "automatizar procesos" };
     const money = (n) => (n < 0 ? "−" : "") + fmt.format(Math.round(Math.abs(n))) + " USD";
     const val = (o) => Object.fromEntries(Object.entries(F).map(([k, el]) => [k, +el.value]));
 
@@ -229,7 +229,7 @@
 
       q("st-profit").textContent = money(m.profit);
       const dd = m.profit - b.profit;
-      q("st-delta").textContent = Math.abs(dd) >= 1 ? (dd > 0 ? "+" : "") + money(dd) + " con datos" : "Activa una palanca";
+      q("st-delta").textContent = Math.abs(dd) >= 1 ? (dd > 0 ? "+" : "") + money(dd) + " con datos" : "Palancas en reposo";
       const top = Math.max(Math.abs(b.profit), Math.abs(m.profit), 1);
       const d = m.profit - b.profit;
       $("#cmp").innerHTML =
@@ -245,12 +245,12 @@
       const ins = $("#insight");
       if (!gains.length) {
         ins.textContent = b.profit < 0
-          ? "Hoy el negocio pierde dinero. Activa las palancas de datos para ver cuál lo acerca antes al equilibrio."
-          : "Mueve una palanca de datos para ver qué decisión aporta más.";
+          ? "Hoy este negocio pierde dinero. Las palancas de datos muestran cuál lo acercaría antes al equilibrio."
+          : "Con las palancas en reposo, aquí aparecerá qué decisión aportaría más.";
       } else {
         const [k, g] = gains[0];
-        ins.textContent = "Empieza por " + LEVER_NAMES[k] + ": por sí sola aporta " + money(g) + " al mes." +
-          (gains[1] ? " Después, " + LEVER_NAMES[gains[1][0]] + " (" + money(gains[1][1]) + ")." : "");
+        ins.textContent = "Lo que más aportaría: " + LEVER_NAMES[k] + ", " + money(g) + " al mes por sí sola." +
+          (gains[1] ? " Le seguiría " + LEVER_NAMES[gains[1][0]] + " (" + money(gains[1][1]) + ")." : "");
       }
       $("#be").textContent = isFinite(m.breakeven)
         ? "Punto de equilibrio: " + fmt.format(m.breakeven) + " pedidos al mes" + (isFinite(b.breakeven) && b.breakeven !== m.breakeven ? " (sin datos: " + fmt.format(b.breakeven) + ")." : ".")
@@ -300,9 +300,9 @@
       $("#gb-int").style.width = (interest / tot * 100).toFixed(1) + "%";
       const share = final > 0 ? Math.round(interest / final * 100) : 0;
       $("#goalMsg").textContent = reached
-        ? "Con lo que ya tienes y ese rendimiento llegas a la meta sin aportar más."
-        : "Para tener " + usd(goal) + " de hoy en " + Y + (Y === 1 ? " año" : " años") + " necesitas " + usd(nominal) +
-          " de entonces. Aportando " + usd(M) + " al mes, el " + share + " % lo pondrá el interés compuesto.";
+        ? "Con lo que ya hay y ese rendimiento, la meta se alcanza sin aportar más."
+        : usd(goal) + " de hoy serán " + usd(nominal) + " dentro de " + Y + (Y === 1 ? " año" : " años") +
+          ". Con " + usd(M) + " al mes se llega, y el " + share + " % lo pone el interés compuesto.";
       last = { P, M, a, Y };
     };
     Object.values(G).forEach((el) => el.addEventListener("input", goalCalc));
