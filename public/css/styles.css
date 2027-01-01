@@ -288,3 +288,63 @@ p{margin:0}
   .pyme-sticky b{display:block;font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
   .pyme-sticky #st-delta{font:600 13px var(--mono);color:var(--gold);text-align:right}
 }
+
+/* ===== Versión compacta + renderizado al hacer scroll ===== */
+.section{padding:clamp(56px,7vw,88px) 0}
+.section.pt0{padding-top:0}
+.sec-head{display:grid;gap:10px;max-width:720px;margin-bottom:28px}
+.sec-head .lead{margin:0}
+
+/* Barra de progreso */
+.nav{position:sticky}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+
+/* Portada en dos columnas */
+.hero{padding:clamp(48px,7vw,80px) 0 clamp(40px,6vw,64px)}
+.hero-grid{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center}
+.hero-text{flex:1 1 400px}
+.hero-text .chip{margin-bottom:18px}
+.hero-text .h-xl{font-size:clamp(44px,6.4vw,80px)}
+.hero-text .actions{justify-content:flex-start;margin-top:26px}
+.hero .video{flex:1 1 440px;margin:0;max-width:none}
+
+/* Pilares compactos */
+.pillars{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.pillars article{border-top:2px solid var(--night);padding-top:16px}
+.pillars h3{font-size:21px;margin:8px 0 6px;letter-spacing:-.02em}
+.pillars p{color:var(--ink-2);font-size:16px}
+.pillars-sec .sec-head{margin-bottom:32px}
+
+/* IA: texto + panel lado a lado */
+.ai-grid{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center}
+.ai-text{flex:1 1 320px}
+.ai-grid .panel{flex:2 1 560px;margin:0}
+
+/* Laboratorio */
+.lab-tabs{margin-top:0}
+.labpanel{margin-top:18px}
+.lab-intro{color:var(--ink-2);font-size:17px;max-width:720px;margin:0 0 6px}
+.labpanel .presets{margin-top:14px}
+.from-goal{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--accent)}
+.sim-intro .btn{margin-top:22px}
+.goal-bar{margin-top:22px;height:18px;border-radius:9px;overflow:hidden;display:flex;background:rgba(255,255,255,.06)}
+.goal-bar i{display:block;height:100%;transition:width .3s}
+#gb-init{background:#7d8aa6}#gb-paid{background:#4d78d6}#gb-int{background:var(--gold)}
+.sw.base{background:#7d8aa6}
+.goal-msg{margin:14px 0 0;font-size:16px;line-height:1.5}
+.sim-out .btn{margin-top:16px}
+
+/* Filosofía + por qué juntos */
+.win-why{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start}
+.win-why .win{flex:1 1 340px;display:block}
+.win-why .why{flex:1.4 1 480px;margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px 28px}
+
+/* Empresas dentro del contacto */
+.cta .partner{display:block;margin-top:24px;background:rgba(255,255,255,.06);border-color:var(--night-line);color:#fff}
+.cta .partner span{color:var(--night-ink);font-size:13px}
+.cta .partner:hover{border-color:var(--gold)}
+
+/* Efecto de renderizado */
+.reveal{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),filter .7s ease var(--d,0ms)}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}.progress{display:none}}

@@ -23,9 +23,13 @@
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
-  // Aparición suave al hacer scroll
+  // Renderizado al hacer scroll: cada bloque aparece al entrar en pantalla, los hermanos en cascada
   const items = document.querySelectorAll(".reveal");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  items.forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 5) * 80 + "ms");
+  });
   if (reduce || !("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("in"));
   } else {
@@ -33,8 +37,22 @@
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
     items.forEach((el) => io.observe(el));
+  }
+
+  // Barra de progreso de lectura bajo el menú
+  const bar = $("#progress");
+  if (bar) {
+    let ticking = false;
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener("resize", upd);
+    upd();
   }
 
   // Vídeo de presentación: se reproduce en silencio (salvo con "reducir movimiento")
@@ -59,27 +77,40 @@
     sync();
   }
 
-  // Pestañas de servicios (ratón, táctil y teclado)
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  // Pestañas (servicios y laboratorio): cada grupo funciona por separado
   const selectTab = (tab, focus) => {
-    tabs.forEach((t) => {
+    const list = tab.closest('[role="tablist"]');
+    list.querySelectorAll('[role="tab"]').forEach((t) => {
       const on = t === tab;
       t.setAttribute("aria-selected", String(on));
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      if (on) panel.classList.add("in");
     });
     if (focus) tab.focus();
-    tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+    list.scrollTo({ left: Math.max(0, tab.offsetLeft - list.offsetLeft - 16), behavior: reduce ? "auto" : "smooth" });
   };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => selectTab(t));
-    t.addEventListener("keydown", (e) => {
-      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (k) { e.preventDefault(); selectTab(tabs[(i + k + tabs.length) % tabs.length], true); }
-      if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
-      if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); selectTab(tabs[(i + k + tabs.length) % tabs.length], true); }
+        if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+        if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+      });
     });
   });
+  const openLab = (id, scroll) => {
+    const t = document.getElementById(id);
+    if (!t) return;
+    selectTab(t);
+    if (scroll) document.getElementById("lab").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+  document.querySelectorAll("[data-lab]").forEach((a) => a.addEventListener("click", () => openLab(a.dataset.lab)));
+  document.querySelectorAll("[data-lab-go]").forEach((b) => b.addEventListener("click", () => openLab(b.dataset.labGo, true)));
 
   // Panel demo: escaneo y señales IA
   const box = $("#chartBox"), scanBtn = $("#scanBtn"), sigBtn = $("#sigBtn"), scanMsg = $("#scanMsg");
@@ -235,6 +266,59 @@
     Object.values(F).forEach((el) => el.addEventListener("input", draw));
     q("pReset").addEventListener("click", () => { Object.entries(BASE).forEach(([k, x]) => { F[k].value = x; }); draw(); });
     draw();
+  }
+
+  // Meta financiera: del objetivo al aporte mensual (con inflación) y conexión con el interés compuesto
+  const gf = $("#goalForm");
+  if (gf) {
+    const G = { goal: $("#g-goal"), years: $("#g-years"), init: $("#g-init"), rate: $("#g-rate"), infl: $("#g-infl") };
+    let last = null;
+    const pct = (x) => String(x).replace(".", ",") + " %";
+    const goalCalc = () => {
+      const goal = +G.goal.value, Y = +G.years.value, P = +G.init.value, a = +G.rate.value, inf = +G.infl.value;
+      $("#og-goal").textContent = usd(goal);
+      $("#og-years").textContent = Y + (Y === 1 ? " año" : " años");
+      $("#og-init").textContent = usd(P);
+      $("#og-rate").textContent = pct(a);
+      $("#og-infl").textContent = pct(inf);
+      const n = Y * 12, r = a / 100 / 12;
+      const nominal = goal * Math.pow(1 + inf / 100, Y);
+      const growth = Math.pow(1 + r, n);
+      const fromInit = P * growth;
+      let M = r ? (nominal - fromInit) * r / (growth - 1) : (nominal - P) / n;
+      const reached = M <= 0;
+      if (reached) M = 0;
+      const paid = P + M * n;
+      const final = reached ? fromInit : nominal;
+      const interest = Math.max(0, final - paid);
+      $("#gk-month").textContent = usd(M);
+      $("#gk-nominal").textContent = usd(nominal);
+      $("#gk-int").textContent = usd(interest);
+      const tot = Math.max(final, 1);
+      $("#gb-init").style.width = (P / tot * 100).toFixed(1) + "%";
+      $("#gb-paid").style.width = (M * n / tot * 100).toFixed(1) + "%";
+      $("#gb-int").style.width = (interest / tot * 100).toFixed(1) + "%";
+      const share = final > 0 ? Math.round(interest / final * 100) : 0;
+      $("#goalMsg").textContent = reached
+        ? "Con lo que ya tienes y ese rendimiento llegas a la meta sin aportar más."
+        : "Para tener " + usd(goal) + " de hoy en " + Y + (Y === 1 ? " año" : " años") + " necesitas " + usd(nominal) +
+          " de entonces. Aportando " + usd(M) + " al mes, el " + share + " % lo pondrá el interés compuesto.";
+      last = { P, M, a, Y };
+    };
+    Object.values(G).forEach((el) => el.addEventListener("input", goalCalc));
+    goalCalc();
+
+    $("#toComp").addEventListener("click", () => {
+      if (!last) return;
+      const put = (el, x) => { el.value = Math.min(+el.max, Math.max(+el.min, Math.round(x / +el.step) * +el.step)); };
+      put(sim.init, last.P); put(sim.month, last.M); put(sim.rate, last.a); put(sim.years, last.Y);
+      calc();
+      const capped = last.M > +sim.month.max || last.P > +sim.init.max;
+      const fg = $("#fromGoal");
+      fg.hidden = false;
+      fg.textContent = "Valores traídos de tu meta financiera" + (capped ? " (ajustados al máximo de los controles)." : ".");
+      openLab("l-comp", true);
+    });
   }
 
   // Formulario: abre el correo del visitante con el mensaje ya escrito

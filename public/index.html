@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWAIA LLC · Creando futuro</title>
-<meta name="claude:search" content="Sitio web de AWAIA LLC, consultora de IA, datos y FinTech para emprendedores, freelancers y empresas, con servicios en Miami y en remoto. Página de una sola columna con el logo de la empresa, vídeo de presentación, selector de servicios por pestañas, panel de señales IA con demo, simulador de PyME con costos, logística y profit en vivo, simulador de interés compuesto, preguntas frecuentes y formulario de contacto. Estilo minimalista claro tipo Apple con los colores del logo: dorado y azul marino.">
+<meta name="claude:search" content="Sitio web de AWAIA LLC, consultora de IA, datos y FinTech para emprendedores, freelancers y empresas, con servicios en Miami y en remoto. Página compacta que se revela al hacer scroll, con logo de la empresa, vídeo de presentación, servicios por pestañas, demo de señales IA, un laboratorio con simulador PyME, interés compuesto y meta financiera, preguntas frecuentes y contacto. Estilo minimalista claro tipo Apple con los colores del logo: dorado y azul marino.">
 <meta name="description" content="AWAIA LLC: transformación digital, soporte IT, business analysis, fintech académico y soporte de algo trading. IA como copiloto para convertir datos en decisiones. Miami y remoto.">
 <meta name="theme-color" content="#0b1b33">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -28,7 +28,7 @@
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#tecnologia">IA en acción</a>
-      <a href="#pyme">Simulador PyME</a>
+      <a href="#lab">Laboratorio</a>
       <a href="#faq">FAQ</a>
       <a href="#contacto">Contacto</a>
       <a class="btn btn-green" href="#contacto">Agenda una llamada</a>
@@ -36,21 +36,23 @@
     <a class="btn btn-green" href="#contacto">Agenda una llamada</a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
   </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
 
 <section id="inicio" class="hero">
-  <div class="wrap center">
-    <p class="chip"><span class="pulse" aria-hidden="true"></span>IA · Data · FinTech · Miami</p>
-    <h1 class="h-xl">Creando futuro.</h1>
-    <p class="lead">Automatiza, analiza y escala. Convertimos datos en decisiones, en tu negocio y en los mercados, con la IA como copiloto, no como piloto automático.</p>
-    <div class="actions">
-      <a class="btn btn-accent" href="#contacto">Agenda una llamada</a>
-      <a class="link" href="#servicios">Somos tu solución ›</a>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="chip"><span class="pulse" aria-hidden="true"></span>IA · Data · FinTech · Miami</p>
+      <h1 class="h-xl">Creando futuro.</h1>
+      <p class="lead">Automatiza, analiza y escala. Convertimos datos en decisiones, en tu negocio y en los mercados, con la IA como copiloto, no como piloto automático.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href="#contacto">Agenda una llamada</a>
+        <a class="link" href="#servicios">Somos tu solución ›</a>
+      </div>
     </div>
-
-    <figure class="video reveal">
+    <figure class="video">
       <video id="intro" src="assets/awaia-intro.mp4" poster="assets/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo de presentación de AWAIA con la animación de su logo"></video>
       <figcaption>
         <span>Conoce AWAIA en 10 segundos</span>
@@ -63,26 +65,28 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section pillars-sec">
   <div class="wrap">
-    <div class="center">
-      <h2 class="h-l">Personas abiertas al cambio.</h2>
-      <p class="lead" style="margin-top:16px">Abrazamos el cambio y la mejora continua. Tres principios guían cada línea de código y cada decisión.</p>
+    <div class="sec-head reveal">
+      <h2 class="h-m">Personas abiertas al cambio.</h2>
+      <p class="lead">Abrazamos el cambio y la mejora continua. Tres principios guían cada línea de código y cada decisión.</p>
     </div>
-    <div class="grid" style="margin-top:56px">
-      <article class="card reveal"><span class="tag">[01]</span><h3>Cultura ágil</h3><p>Iteramos rápido, medimos y mejoramos. Sprint a sprint, sin humo.</p></article>
-      <article class="card reveal"><span class="tag">[02]</span><h3>Tecnología útil</h3><p>Un stack que resuelve problemas reales, no uno que solo luce bien en una demo.</p></article>
-      <article class="card reveal"><span class="tag">[03]</span><h3>Datos estratégicos</h3><p>Decisiones con datos, no con corazonadas.</p></article>
+    <div class="pillars">
+      <article class="reveal"><span class="tag">[01]</span><h3>Cultura ágil</h3><p>Iteramos rápido, medimos y mejoramos. Sprint a sprint, sin humo.</p></article>
+      <article class="reveal"><span class="tag">[02]</span><h3>Tecnología útil</h3><p>Un stack que resuelve problemas reales, no uno que solo luce bien en una demo.</p></article>
+      <article class="reveal"><span class="tag">[03]</span><h3>Datos estratégicos</h3><p>Decisiones con datos, no con corazonadas.</p></article>
     </div>
   </div>
 </section>
 
 <section id="servicios" class="section surface">
   <div class="wrap">
-    <h2 class="h-m">Elige tu próximo nivel.</h2>
-    <p class="lead" style="margin-top:12px">Soluciones de nueva generación para founders, freelancers y empresas. Toca un servicio.</p>
+    <div class="sec-head reveal">
+      <h2 class="h-m">Elige tu próximo nivel.</h2>
+      <p class="lead">Soluciones de nueva generación para founders, freelancers y empresas. Toca un servicio.</p>
+    </div>
 
-    <div class="tabs" role="tablist" aria-label="Servicios">
+    <div class="tabs reveal" role="tablist" aria-label="Servicios">
       <button role="tab" id="t-dig" aria-controls="p-dig" aria-selected="true">Transformación digital</button>
       <button role="tab" id="t-it" aria-controls="p-it" aria-selected="false" tabindex="-1">Soporte IT</button>
       <button role="tab" id="t-ba" aria-controls="p-ba" aria-selected="false" tabindex="-1">Business analysis</button>
@@ -90,7 +94,7 @@
       <button role="tab" id="t-algo" aria-controls="p-algo" aria-selected="false" tabindex="-1">Algo trading</button>
     </div>
 
-    <div class="tabpanel" role="tabpanel" id="p-dig" aria-labelledby="t-dig">
+    <div class="tabpanel reveal" role="tabpanel" id="p-dig" aria-labelledby="t-dig">
       <div><span class="tag">SOL-01</span><h3>Transformación digital</h3><p>Convierte tus ideas en éxito digital o híbrido. De procesos en Excel y correos a workflows automatizados que escalan contigo.</p></div>
       <ul><li>Presencia online y procesos 100 % digitales</li><li>Automatización de tareas repetitivas</li><li>Guías de cumplimiento automatizadas</li></ul>
       <p class="chips"><span>Automatización</span><span>Cloud</span><span>No-code</span><span>Compliance</span></p>
@@ -104,13 +108,13 @@
       <div><span class="tag">SOL-03</span><h3>Business analysis</h3><p>Estrategia comercial y control financiero con datos. Detectamos dónde se escapa el valor y lo convertimos en KPIs accionables.</p></div>
       <ul><li>Procesos, requisitos y roadmap claros</li><li>Dashboards y KPIs que sí se usan</li><li>Asistentes de análisis para perfiles no técnicos</li></ul>
       <p class="chips"><span>KPIs</span><span>Dashboards</span><span>Roadmaps</span><span>Agile</span></p>
-      <a class="link" href="#pyme">Prueba el simulador PyME ›</a>
+      <a class="link" href="#lab" data-lab="l-pyme">Prueba el simulador PyME ›</a>
     </div>
     <div class="tabpanel" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden>
       <div><span class="tag">SOL-04</span><h3>Fintech académico</h3><p>Formación financiera estratégica. Aprende mercados, riesgo y finanzas personales con simulaciones, sin arriesgar capital real.</p></div>
       <ul><li>Simulaciones financieras para formación</li><li>Fundamentos de análisis de mercado con datos</li><li>Gestión del riesgo explicada sin jerga</li></ul>
       <p class="chips"><span>Simulaciones</span><span>Mercados</span><span>Riesgo</span><span>Educación</span></p>
-      <a class="link" href="#simulador">Prueba el simulador ›</a>
+      <a class="link" href="#lab" data-lab="l-goal">Calcula tu meta financiera ›</a>
     </div>
     <div class="tabpanel feature-panel" role="tabpanel" id="p-algo" aria-labelledby="t-algo" hidden>
       <div><span class="tag">SOL-05</span><h3>Soporte de algo trading</h3><p>La IA y los robots de análisis como herramientas, nunca como sustituto de tu criterio.</p></div>
@@ -121,18 +125,12 @@
 </section>
 
 <section id="tecnologia" class="section night">
-  <div class="wrap">
-    <div class="center">
+  <div class="wrap ai-grid">
+    <div class="ai-text reveal">
       <p class="tag">Servicios tecnológicos</p>
-      <h2 class="h-l" style="margin-top:14px">IA como copiloto. Tú decides.</h2>
-      <p class="lead" style="margin-top:20px">Aplicamos IA y automatización al análisis financiero y de negocio para que decidas más rápido y con más contexto.</p>
+      <h2 class="h-m" style="margin-top:12px">IA como copiloto. Tú decides.</h2>
+      <p class="lead" style="margin-top:14px">Aplicamos IA y automatización al análisis financiero y de negocio: datos limpios, modelos que explican el porqué de cada señal y robots que aplican las reglas que tú defines, siempre con supervisión.</p>
     </div>
-    <div class="flow">
-      <article class="reveal"><p class="tag">01 · Datos</p><h3>Limpio o no sirve</h3><p>Reunimos y ordenamos los datos de tu negocio y del mercado.</p></article>
-      <article class="reveal"><p class="tag">02 · IA</p><h3>Modelos que explican</h3><p>Analizamos, simulamos escenarios y te mostramos el porqué de cada señal.</p></article>
-      <article class="reveal"><p class="tag ok">03 · Automatización</p><h3>Robots con supervisión</h3><p>Algoritmos que vigilan el mercado y aplican las reglas que tú defines.</p></article>
-    </div>
-
     <div class="panel reveal">
       <div class="panel-top">
         <b>Sistema AWAIA · Demo</b>
@@ -179,122 +177,151 @@
   </div>
 </section>
 
-<section id="pyme" class="section surface">
+<section id="lab" class="section">
   <div class="wrap">
-    <p class="tag">Business analysis · Simulador PyME</p>
-    <h2 class="h-m" style="margin-top:12px">Tu PyME, en modo data-driven.</h2>
-    <p class="lead" style="margin-top:14px">Elige un negocio, ajusta la operación y activa las palancas de datos. Mira en vivo qué pasa con tus costos, tu logística y tu profit, y qué decisión conviene tomar primero.</p>
-
-    <div class="presets" role="group" aria-label="Escenarios de ejemplo">
-      <button type="button" class="preset" data-preset="online" aria-pressed="true">Tienda online</button>
-      <button type="button" class="preset" data-preset="dist" aria-pressed="false">Distribuidora</button>
-      <button type="button" class="preset" data-preset="rest" aria-pressed="false">Restaurante</button>
+    <div class="sec-head reveal">
+      <p class="tag">Laboratorio AWAIA</p>
+      <h2 class="h-m" style="margin-top:10px">Juega con los números. Decide con datos.</h2>
+      <p class="lead">Tres herramientas conectadas: tu negocio, tu dinero y tu meta.</p>
     </div>
 
-    <div class="pyme">
-      <form class="pyme-ctl" id="pymeForm" onsubmit="return false">
-        <fieldset>
-          <legend>Tu operación</legend>
-          <label for="p-orders">Pedidos al mes <output id="v-orders"></output><input type="range" id="p-orders" min="100" max="4000" step="50" value="800"></label>
-          <label for="p-ticket">Ticket medio <output id="v-ticket"></output><input type="range" id="p-ticket" min="10" max="600" step="5" value="60"></label>
-          <label for="p-cogs">Costo del producto <output id="v-cogs"></output><input type="range" id="p-cogs" min="20" max="80" step="1" value="52"></label>
-          <label for="p-log">Logística por pedido <output id="v-log"></output><input type="range" id="p-log" min="0" max="60" step="0.5" value="7"></label>
-          <label for="p-fixed">Costos fijos al mes <output id="v-fixed"></output><input type="range" id="p-fixed" min="2000" max="60000" step="500" value="9000"></label>
-        </fieldset>
-        <fieldset class="levers">
-          <legend>Palancas de datos</legend>
-          <label for="p-mkt">Marketing basado en datos <output id="v-mkt"></output><input type="range" id="p-mkt" min="0" max="20" step="1" value="0"></label>
-          <label for="p-acc">Precisión del pronóstico de demanda <output id="v-acc"></output><input type="range" id="p-acc" min="40" max="95" step="1" value="60"></label>
-          <label for="p-route">Optimización de rutas <output id="v-route"></output><input type="range" id="p-route" min="0" max="25" step="1" value="0"></label>
-          <label for="p-auto">Automatización de procesos <output id="v-auto"></output><input type="range" id="p-auto" min="0" max="40" step="1" value="0"></label>
-          <button type="button" class="btn btn-line" id="pReset">Volver a “sin datos”</button>
-        </fieldset>
-        <a class="pyme-sticky" href="#pymeOut"><span>Profit / mes <b id="st-profit">0 USD</b></span><span id="st-delta"></span></a>
-      </form>
+    <div class="tabs lab-tabs reveal" role="tablist" aria-label="Herramientas del laboratorio">
+      <button role="tab" id="l-pyme" aria-controls="lp-pyme" aria-selected="true">Simulador PyME</button>
+      <button role="tab" id="l-comp" aria-controls="lp-comp" aria-selected="false" tabindex="-1">Interés compuesto</button>
+      <button role="tab" id="l-goal" aria-controls="lp-goal" aria-selected="false" tabindex="-1">Meta financiera</button>
+    </div>
 
-      <div class="pyme-out" id="pymeOut" aria-live="polite">
-        <div class="kpis">
-          <div><span>Ingresos / mes</span><b id="m-rev">0</b></div>
-          <div><span>Costos / mes</span><b id="m-cost">0</b></div>
-          <div><span>Profit / mes</span><b id="m-profit" class="gold">0</b></div>
-          <div><span>Margen neto</span><b id="m-margin">0</b></div>
+    <!-- 1 · Simulador PyME -->
+    <div class="labpanel reveal" role="tabpanel" id="lp-pyme" aria-labelledby="l-pyme">
+      <p class="lab-intro">Elige un negocio, ajusta la operación y activa las palancas de datos. Mira en vivo tus costos, tu logística y tu profit, y qué decisión conviene tomar primero.</p>
+      <div class="presets" role="group" aria-label="Escenarios de ejemplo">
+        <button type="button" class="preset" data-preset="online" aria-pressed="true">Tienda online</button>
+        <button type="button" class="preset" data-preset="dist" aria-pressed="false">Distribuidora</button>
+        <button type="button" class="preset" data-preset="rest" aria-pressed="false">Restaurante</button>
+      </div>
+      <div class="pyme">
+        <form class="pyme-ctl" id="pymeForm" onsubmit="return false">
+          <fieldset>
+            <legend>Tu operación</legend>
+            <label for="p-orders">Pedidos al mes <output id="v-orders"></output><input type="range" id="p-orders" min="100" max="4000" step="50" value="800"></label>
+            <label for="p-ticket">Ticket medio <output id="v-ticket"></output><input type="range" id="p-ticket" min="10" max="600" step="5" value="60"></label>
+            <label for="p-cogs">Costo del producto <output id="v-cogs"></output><input type="range" id="p-cogs" min="20" max="80" step="1" value="52"></label>
+            <label for="p-log">Logística por pedido <output id="v-log"></output><input type="range" id="p-log" min="0" max="60" step="0.5" value="7"></label>
+            <label for="p-fixed">Costos fijos al mes <output id="v-fixed"></output><input type="range" id="p-fixed" min="2000" max="60000" step="500" value="9000"></label>
+          </fieldset>
+          <fieldset class="levers">
+            <legend>Palancas de datos</legend>
+            <label for="p-mkt">Marketing basado en datos <output id="v-mkt"></output><input type="range" id="p-mkt" min="0" max="20" step="1" value="0"></label>
+            <label for="p-acc">Precisión del pronóstico de demanda <output id="v-acc"></output><input type="range" id="p-acc" min="40" max="95" step="1" value="60"></label>
+            <label for="p-route">Optimización de rutas <output id="v-route"></output><input type="range" id="p-route" min="0" max="25" step="1" value="0"></label>
+            <label for="p-auto">Automatización de procesos <output id="v-auto"></output><input type="range" id="p-auto" min="0" max="40" step="1" value="0"></label>
+            <button type="button" class="btn btn-line" id="pReset">Volver a “sin datos”</button>
+          </fieldset>
+          <a class="pyme-sticky" href="#pymeOut"><span>Profit / mes <b id="st-profit">0 USD</b></span><span id="st-delta"></span></a>
+        </form>
+        <div class="pyme-out" id="pymeOut" aria-live="polite">
+          <div class="kpis">
+            <div><span>Ingresos / mes</span><b id="m-rev">0</b></div>
+            <div><span>Costos / mes</span><b id="m-cost">0</b></div>
+            <div><span>Profit / mes</span><b id="m-profit" class="gold">0</b></div>
+            <div><span>Margen neto</span><b id="m-margin">0</b></div>
+          </div>
+          <h3 class="out-h">Cuenta de resultados</h3>
+          <div class="pl" id="pl"></div>
+          <h3 class="out-h">Sin datos vs. con datos</h3>
+          <div class="cmp" id="cmp"></div>
+          <div class="insight">
+            <span class="tag">Decisión sugerida</span>
+            <p id="insight">Mueve una palanca de datos para ver qué decisión aporta más.</p>
+            <p class="be" id="be"></p>
+          </div>
+          <details class="how">
+            <summary>Cómo lo calculamos</summary>
+            <p>Modelo simplificado con supuestos ilustrativos, no con datos de una empresa real. El marketing basado en datos sube los pedidos en el porcentaje elegido. Con un pronóstico imperfecto se pierde un 12 % del error en merma de inventario. La optimización de rutas reduce el costo logístico en ese porcentaje. La automatización recorta esa fracción del 40 % de los costos fijos que son operativos. “Sin datos” usa las mismas cifras de operación con las palancas en su punto de partida: sin marketing basado en datos, pronóstico al 60 %, sin optimizar rutas y sin automatizar.</p>
+          </details>
         </div>
+      </div>
+    </div>
 
-        <h3 class="out-h">Cuenta de resultados</h3>
-        <div class="pl" id="pl"></div>
-
-        <h3 class="out-h">Sin datos vs. con datos</h3>
-        <div class="cmp" id="cmp"></div>
-
-        <div class="insight">
-          <span class="tag">Decisión sugerida</span>
-          <p id="insight">Mueve una palanca de datos para ver qué decisión aporta más.</p>
-          <p class="be" id="be"></p>
+    <!-- 2 · Interés compuesto -->
+    <div class="labpanel" role="tabpanel" id="lp-comp" aria-labelledby="l-comp" hidden>
+      <div class="sim">
+        <div class="sim-intro">
+          <p class="lab-intro">Mueve los controles y mira cómo el tiempo trabaja por ti. Así empieza nuestra formación: entender antes de invertir.</p>
+          <p class="from-goal" id="fromGoal" hidden></p>
+          <form class="sim-form" id="sim" onsubmit="return false">
+            <label for="s-init">Capital inicial <output id="o-init">1.000 USD</output><input type="range" id="s-init" min="0" max="50000" step="500" value="1000"></label>
+            <label for="s-month">Aporte mensual <output id="o-month">150 USD</output><input type="range" id="s-month" min="0" max="5000" step="5" value="150"></label>
+            <label for="s-rate">Rendimiento anual supuesto <output id="o-rate">6 %</output><input type="range" id="s-rate" min="0" max="15" step="0.5" value="6"></label>
+            <label for="s-years">Años <output id="o-years">15</output><input type="range" id="s-years" min="1" max="40" step="1" value="15"></label>
+          </form>
+          <button type="button" class="btn btn-line" data-lab-go="l-goal">¿Tienes una meta? Calcula el aporte ›</button>
         </div>
+        <div class="sim-out" aria-live="polite">
+          <div class="kpis">
+            <div><span>Valor estimado</span><b id="k-total">0 USD</b></div>
+            <div><span>Tú aportas</span><b id="k-paid">0 USD</b></div>
+            <div><span>Intereses generados</span><b id="k-int" class="gold">0 USD</b></div>
+          </div>
+          <div class="bars" id="bars" role="img" aria-label="Gráfico de barras: crecimiento anual del capital, aportes frente a intereses"></div>
+          <p class="legend"><span class="sw paid"></span>Aportes <span class="sw int"></span>Intereses</p>
+          <p class="note">Simulación educativa con rendimiento constante y capitalización mensual. No es una proyección ni asesoramiento financiero: los mercados reales suben y bajan.</p>
+        </div>
+      </div>
+    </div>
 
-        <details class="how">
-          <summary>Cómo lo calculamos</summary>
-          <p>Modelo simplificado con supuestos ilustrativos, no con datos de una empresa real. El marketing basado en datos sube los pedidos en el porcentaje elegido. Con un pronóstico imperfecto se pierde un 12 % del error en merma de inventario. La optimización de rutas reduce el costo logístico en ese porcentaje. La automatización recorta esa fracción del 40 % de los costos fijos que son operativos. “Sin datos” usa las mismas cifras de operación con las palancas en su punto de partida: sin marketing basado en datos, pronóstico al 60 %, sin optimizar rutas y sin automatizar.</p>
-        </details>
+    <!-- 3 · Meta financiera -->
+    <div class="labpanel" role="tabpanel" id="lp-goal" aria-labelledby="l-goal" hidden>
+      <div class="sim">
+        <div class="sim-intro">
+          <p class="lab-intro">Empieza por el final: define tu meta en dinero de hoy y calculamos cuánto aportar cada mes, descontando la inflación.</p>
+          <form class="sim-form" id="goalForm" onsubmit="return false">
+            <label for="g-goal">Tu meta, en dinero de hoy <output id="og-goal"></output><input type="range" id="g-goal" min="5000" max="1000000" step="5000" value="100000"></label>
+            <label for="g-years">En cuántos años <output id="og-years"></output><input type="range" id="g-years" min="1" max="40" step="1" value="15"></label>
+            <label for="g-init">Lo que ya tienes <output id="og-init"></output><input type="range" id="g-init" min="0" max="100000" step="1000" value="5000"></label>
+            <label for="g-rate">Rendimiento anual supuesto <output id="og-rate"></output><input type="range" id="g-rate" min="0" max="15" step="0.5" value="6"></label>
+            <label for="g-infl">Inflación anual supuesta <output id="og-infl"></output><input type="range" id="g-infl" min="0" max="10" step="0.5" value="3"></label>
+          </form>
+        </div>
+        <div class="sim-out" aria-live="polite">
+          <div class="kpis">
+            <div><span>Aporte mensual necesario</span><b id="gk-month" class="gold">0 USD</b></div>
+            <div><span>Tu meta en el futuro</span><b id="gk-nominal">0 USD</b></div>
+            <div><span>Intereses que trabajan por ti</span><b id="gk-int">0 USD</b></div>
+          </div>
+          <div class="goal-bar" aria-hidden="true"><i id="gb-init"></i><i id="gb-paid"></i><i id="gb-int"></i></div>
+          <p class="legend"><span class="sw base"></span>Lo que ya tienes <span class="sw paid"></span>Tus aportes <span class="sw int"></span>Intereses</p>
+          <p class="goal-msg" id="goalMsg"></p>
+          <button type="button" class="btn btn-green" id="toComp">Ver el crecimiento año a año ›</button>
+          <p class="note">Aportes a fin de mes, rendimiento e inflación constantes. Es una estimación educativa, no un plan financiero.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="simulador" class="section">
-  <div class="wrap sim">
-    <div class="sim-intro">
-      <p class="tag">Fintech académico · Simulador</p>
-      <h2 class="h-m" style="margin-top:12px">El interés compuesto, en tiempo real.</h2>
-      <p class="lead" style="margin-top:14px">Mueve los controles y mira cómo el tiempo trabaja por ti. Así empieza nuestra formación: entender antes de invertir.</p>
-      <form class="sim-form" id="sim" onsubmit="return false">
-        <label for="s-init">Capital inicial <output id="o-init">1.000 USD</output><input type="range" id="s-init" min="0" max="50000" step="500" value="1000"></label>
-        <label for="s-month">Aporte mensual <output id="o-month">150 USD</output><input type="range" id="s-month" min="0" max="2000" step="25" value="150"></label>
-        <label for="s-rate">Rendimiento anual supuesto <output id="o-rate">6 %</output><input type="range" id="s-rate" min="0" max="15" step="0.5" value="6"></label>
-        <label for="s-years">Años <output id="o-years">15</output><input type="range" id="s-years" min="1" max="40" step="1" value="15"></label>
-      </form>
-    </div>
-    <div class="sim-out" aria-live="polite">
-      <div class="kpis">
-        <div><span>Valor estimado</span><b id="k-total">0 USD</b></div>
-        <div><span>Tú aportas</span><b id="k-paid">0 USD</b></div>
-        <div><span>Intereses generados</span><b id="k-int" class="gold">0 USD</b></div>
-      </div>
-      <div class="bars" id="bars" role="img" aria-label="Gráfico de barras: crecimiento anual del capital, aportes frente a intereses"></div>
-      <p class="legend"><span class="sw paid"></span>Aportes <span class="sw int"></span>Intereses</p>
-      <p class="note">Simulación educativa con rendimiento constante y capitalización mensual. No es una proyección ni asesoramiento financiero: los mercados reales suben y bajan.</p>
-    </div>
-  </div>
-</section>
-
-<section id="filosofia" class="section band">
-  <div class="wrap win">
-    <div>
+<section id="filosofia" class="section surface">
+  <div class="wrap win-why">
+    <div class="win reveal">
       <p class="tag">Nuestra filosofía</p>
-      <h2 class="h-l" style="margin-top:12px">Ganar – Ganar.</h2>
+      <h2 class="h-l" style="margin-top:10px">Ganar – Ganar.</h2>
+      <p class="lead" style="margin-top:14px">Si tú creces, nosotros crecemos. Por eso empezamos con una evaluación de adaptabilidad gratuita: sabes dónde estás antes de invertir un solo dólar.</p>
     </div>
-    <p class="lead">Si tú creces, nosotros crecemos. Por eso empezamos con una evaluación de adaptabilidad gratuita: sabes dónde estás antes de invertir un solo dólar.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <h2 class="h-m center">Por qué AWAIA.</h2>
     <ul class="why">
-      <li class="reveal"><b>Servicio de calidad</b><span>Personas reales, respuestas reales, en cada etapa.</span></li>
+      <li class="reveal"><b>Servicio de calidad</b><span>Personas reales, respuestas reales.</span></li>
       <li class="reveal"><b>Acceso inmediato</b><span>Sin listas de espera ni onboarding eterno.</span></li>
-      <li class="reveal"><b>Evaluación de adaptabilidad gratuita</b><span>Diagnóstico antes de cualquier inversión.</span></li>
-      <li class="reveal"><b>Contenido que convierte</b><span>Marketing y mensajes orientados a resultados.</span></li>
-      <li class="reveal"><b>Red institucional</b><span>Acceso a socios comerciales de alto nivel.</span></li>
-      <li class="reveal"><b>Data-driven</b><span>Cada recomendación viene con sus números.</span></li>
+      <li class="reveal"><b>Evaluación gratuita</b><span>Diagnóstico antes de cualquier inversión.</span></li>
+      <li class="reveal"><b>Contenido que convierte</b><span>Marketing orientado a resultados.</span></li>
+      <li class="reveal"><b>Red institucional</b><span>Socios comerciales de alto nivel.</span></li>
+      <li class="reveal"><b>Data-driven</b><span>Cada recomendación, con sus números.</span></li>
     </ul>
   </div>
 </section>
 
-<section id="faq" class="section surface">
+<section id="faq" class="section">
   <div class="wrap faq">
-    <h2 class="h-m">Preguntas frecuentes.</h2>
-    <div class="qa">
+    <h2 class="h-m reveal">Preguntas frecuentes.</h2>
+    <div class="qa reveal">
       <details><summary>¿Me ayudáis a automatizar mi trading?</summary><p>Sí, como soporte: diseñamos y hacemos backtesting de estrategias, montamos robots de análisis y hacemos seguimiento. Las decisiones y el riesgo siguen siendo tuyos.</p></details>
       <details><summary>¿Garantizáis rentabilidad?</summary><p>No. Nadie serio puede hacerlo. Trabajamos con datos, pruebas y gestión del riesgo, y te explicamos los límites de cada modelo.</p></details>
       <details><summary>¿Necesito saber programar?</summary><p>No. Nuestros asistentes de análisis están pensados para perfiles no técnicos. Si programas, genial: iremos más rápido.</p></details>
@@ -304,22 +331,9 @@
   </div>
 </section>
 
-<section id="empresas" class="section">
-  <div class="wrap split">
-    <div>
-      <p class="tag">Para empresas</p>
-      <h2 class="h-m" style="margin-top:12px">Formación financiera, herramientas digitales y consultoría de alto nivel.</h2>
-    </div>
-    <a class="partner" href="https://vq-solutions.com" rel="noopener">
-      <span>Líderes en nuestros servicios</span>
-      <b>Vanguard Quantitative Solutions ›</b>
-    </a>
-  </div>
-</section>
-
-<section id="contacto" class="section">
+<section id="contacto" class="section pt0">
   <div class="wrap">
-    <div class="cta">
+    <div class="cta reveal">
       <div class="cta-text">
         <h2 class="h-l">¡Comienza ahora!</h2>
         <p class="lead">Cuéntanos tu idea. Te respondemos con un plan, no con un PDF genérico. Convierte tus ideas en éxito digital o híbrido.</p>
@@ -327,6 +341,10 @@
           <li><span>Correo</span><a href="mailto:info@awaiallc.com">info@awaiallc.com</a></li>
           <li><span>Instagram</span><a href="https://www.instagram.com/awaia_llc/" rel="noopener">@awaia_llc</a></li>
         </ul>
+        <a class="partner" href="https://vq-solutions.com" rel="noopener">
+          <span>Para empresas: formación financiera, herramientas digitales y consultoría de alto nivel. Líderes en nuestros servicios</span>
+          <b>Vanguard Quantitative Solutions ›</b>
+        </a>
       </div>
       <form class="form" id="form" novalidate>
         <div class="row">
@@ -363,7 +381,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
