@@ -1,0 +1,10 @@
+{
+  "name": "awaia-website",
+  "version": "1.0.0",
+  "description": "Sitio web de AWAIA LLC (HTML + CSS + JS)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "private": true
+}
