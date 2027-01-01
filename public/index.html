@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWAIA LLC · Creando futuro</title>
-<meta name="claude:search" content="Sitio web de AWAIA LLC, consultora de IA, datos y FinTech para emprendedores, freelancers y empresas, con servicios en Miami y en remoto. Página compacta que se revela al hacer scroll, con logo de la empresa, vídeo de presentación, servicios por pestañas, demo de señales IA, un laboratorio con simulador PyME, interés compuesto y meta financiera, preguntas frecuentes y contacto. Estilo minimalista claro tipo Apple con los colores del logo: dorado y azul marino.">
+<meta name="claude:search" content="Sitio web de AWAIA LLC, consultora de IA, datos y FinTech para emprendedores, freelancers y empresas, con servicios en Miami y en remoto. Página compacta que se revela al hacer scroll, con logo de la empresa, vídeo de presentación, servicios por pestañas, una vista del sistema de análisis F5 MF, cálculos interactivos para un negocio, el interés compuesto y una meta financiera, preguntas frecuentes y contacto. Estilo minimalista claro tipo Apple con los colores del logo: dorado y azul marino.">
 <meta name="description" content="AWAIA LLC: transformación digital, soporte IT, business analysis, fintech académico y soporte de algo trading. IA como copiloto para convertir datos en decisiones. Miami y remoto.">
 <meta name="theme-color" content="#0b1b33">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -28,7 +28,7 @@
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#tecnologia">IA en acción</a>
-      <a href="#lab">Laboratorio</a>
+      <a href="#lab">Decide con datos</a>
       <a href="#faq">FAQ</a>
       <a href="#contacto">Contacto</a>
       <a class="btn btn-green" href="#contacto">Hablemos</a>
@@ -111,13 +111,13 @@
       <a class="link" href="#lab" data-lab="l-pyme">¿Cómo se vería en tu negocio? ›</a>
     </div>
     <div class="tabpanel" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden>
-      <div><span class="tag">SOL-04</span><h3>Fintech académico</h3><p>Formación financiera estratégica: mercados, riesgo y finanzas personales con simulaciones, sin arriesgar capital real.</p></div>
-      <ul><li>Simulaciones financieras para formación</li><li>Fundamentos de análisis de mercado con datos</li><li>Gestión del riesgo explicada sin jerga</li></ul>
-      <p class="chips"><span>Simulaciones</span><span>Mercados</span><span>Riesgo</span><span>Educación</span></p>
+      <div><span class="tag">SOL-04</span><h3>Fintech académico</h3><p>Formación financiera estratégica: mercados, riesgo y finanzas personales con casos prácticos, sin arriesgar capital real.</p></div>
+      <ul><li>Casos financieros interactivos para formarse</li><li>Fundamentos de análisis de mercado con datos</li><li>Gestión del riesgo explicada sin jerga</li></ul>
+      <p class="chips"><span>Casos prácticos</span><span>Mercados</span><span>Riesgo</span><span>Educación</span></p>
       <a class="link" href="#lab" data-lab="l-goal">¿Cuánto haría falta para tu meta? ›</a>
     </div>
     <div class="tabpanel feature-panel" role="tabpanel" id="p-algo" aria-labelledby="t-algo" hidden>
-      <div><span class="tag">SOL-05</span><h3>Soporte de algo trading</h3><p>La IA y los robots de análisis como herramientas, nunca como sustituto de tu criterio.</p></div>
+      <div><span class="tag">SOL-05</span><h3>Soporte de algo trading</h3><p>La IA y los robots de análisis como apoyo, nunca como sustituto de tu criterio.</p></div>
       <ul><li>Diseño y backtesting de estrategias algorítmicas</li><li>Robots de análisis que vigilan el mercado por ti</li><li>Seguimiento y ajustes con supervisión humana</li></ul>
       <p class="chips"><span>Backtesting</span><span>Machine learning</span><span>Señales</span><span>Riesgo</span></p>
     </div>
@@ -129,50 +129,61 @@
     <div class="ai-text reveal">
       <p class="tag">Servicios tecnológicos</p>
       <h2 class="h-m" style="margin-top:12px">IA como copiloto. Tú decides.</h2>
-      <p class="lead" style="margin-top:14px">Aplicamos IA y automatización al análisis financiero y de negocio: datos limpios, modelos que explican el porqué de cada señal y robots que aplican las reglas que tú defines, siempre con supervisión.</p>
+      <p class="lead" style="margin-top:14px">Así se ve F5 MF, el sistema de análisis con el que trabajamos: fractales, Alligator, AO, AC, RSI y volumen relativo en una sola vista, conectado a MT5 y siempre con supervisión humana.</p>
     </div>
-    <div class="panel reveal">
-      <div class="panel-top">
-        <b>Sistema AWAIA · Demo</b>
-        <span class="tag status"><span class="pulse" aria-hidden="true"></span>En línea</span>
-      </div>
-      <div class="panel-body">
-        <div class="chart-box" id="chartBox">
-          <svg class="chart" viewBox="0 0 360 240" role="img" aria-label="Gráfico ilustrativo de velas con señales de un algoritmo de análisis">
-            <g stroke="#e1e5ee"><line x1="0" y1="60" x2="360" y2="60"/><line x1="0" y1="120" x2="360" y2="120"/><line x1="0" y1="180" x2="360" y2="180"/></g>
-            <g stroke-width="2">
-              <line x1="30" y1="150" x2="30" y2="196" stroke="#c4283f"/><rect x="24" y="158" width="12" height="28" fill="#c4283f"/>
-              <line x1="56" y1="160" x2="56" y2="210" stroke="#c4283f"/><rect x="50" y="168" width="12" height="30" fill="#c4283f"/>
-              <line x1="82" y1="150" x2="82" y2="204" stroke="#0f7b55"/><rect x="76" y="160" width="12" height="34" fill="#0f7b55"/>
-              <line x1="108" y1="130" x2="108" y2="170" stroke="#0f7b55"/><rect x="102" y="138" width="12" height="24" fill="#0f7b55"/>
-              <line x1="134" y1="126" x2="134" y2="160" stroke="#c4283f"/><rect x="128" y="132" width="12" height="18" fill="#c4283f"/>
-              <line x1="160" y1="104" x2="160" y2="150" stroke="#0f7b55"/><rect x="154" y="112" width="12" height="30" fill="#0f7b55"/>
-              <line x1="186" y1="90" x2="186" y2="124" stroke="#0f7b55"/><rect x="180" y="96" width="12" height="20" fill="#0f7b55"/>
-              <line x1="212" y1="70" x2="212" y2="112" stroke="#0f7b55"/><rect x="206" y="78" width="12" height="26" fill="#0f7b55"/>
-              <line x1="238" y1="56" x2="238" y2="92" stroke="#0f7b55"/><rect x="232" y="62" width="12" height="22" fill="#0f7b55"/>
-              <line x1="264" y1="50" x2="264" y2="84" stroke="#c4283f"/><rect x="258" y="56" width="12" height="20" fill="#c4283f"/>
-              <line x1="290" y1="66" x2="290" y2="104" stroke="#c4283f"/><rect x="284" y="72" width="12" height="24" fill="#c4283f"/>
-              <line x1="316" y1="80" x2="316" y2="116" stroke="#c4283f"/><rect x="310" y="86" width="12" height="22" fill="#c4283f"/>
-            </g>
-            <g class="signals" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">
-              <line x1="0" y1="112" x2="360" y2="112" stroke="#1e4aa8" stroke-dasharray="4 4"/>
-              <circle cx="82" cy="222" r="11" fill="#1e4aa8"/><text x="82" y="226" fill="#fff">IA</text>
-              <circle cx="264" cy="32" r="11" fill="#1e4aa8"/><text x="264" y="36" fill="#fff">IA</text>
-            </g>
-          </svg>
-          <span class="scan" aria-hidden="true"></span>
+
+    <div class="f5 reveal" id="f5">
+      <div class="f5-top">
+        <span class="f5-logo" aria-hidden="true"><i>F5</i>MF</span>
+        <div class="f5-syms" role="group" aria-label="Instrumentos">
+          <button type="button" class="f5-sym" data-sym="XAUUSD" aria-pressed="true"><span>XAUUSD <em class="st on">Activo</em></span><b data-px="XAUUSD">—</b></button>
+          <button type="button" class="f5-sym" data-sym="EURUSD" aria-pressed="false"><span>EURUSD <em class="st on">Activo</em></span><b data-px="EURUSD">—</b></button>
+          <button type="button" class="f5-sym" data-sym="BTCUSD" aria-pressed="false"><span>BTCUSD <em class="st">Pausa</em></span><b data-px="BTCUSD">—</b></button>
         </div>
-        <div class="steps">
-          <div class="step"><span class="tag">01 Datos</span><b>Mercado y negocio</b></div>
-          <div class="step"><span class="tag">02 Análisis</span><b>Modelos con IA</b></div>
-          <div class="step"><span class="tag">03 Herramienta</span><b>Robots de análisis</b></div>
-          <div class="panel-ctl">
-            <button type="button" class="btn btn-accent" id="scanBtn">Escanear mercado</button>
-            <button type="button" class="btn btn-line" id="sigBtn" aria-pressed="true">Ocultar señales IA</button>
-          </div>
-          <p class="note" id="scanMsg" aria-live="polite">Demo ilustrativa con datos ficticios.</p>
-        </div>
+        <span class="f5-broker">Broker <b>MT5 conectado</b></span>
       </div>
+
+      <div class="f5-card f5-exec">
+        <b>Ejecución · <span id="f5Sym">XAUUSD</span></b>
+        <span class="f5-sw">Status <span class="off-l">Pausa</span>
+          <button type="button" class="sw-btn" id="f5Status" role="switch" aria-checked="true" aria-label="Status activo"><i></i></button>
+          <span class="on-l">Activo</span></span>
+        <span class="f5-pos">Posición <b id="f5Pos">Sin posición</b></span>
+        <span class="f5-sw f5-stop">Detener todo
+          <button type="button" class="sw-btn" id="f5Stop" role="switch" aria-checked="false" aria-label="Detener todo"><i></i></button></span>
+      </div>
+
+      <div class="f5-card">
+        <div class="f5-chips" role="group" aria-label="Temporalidad e indicadores">
+          <button type="button" class="f5-chip" data-tf="5" aria-pressed="true">5m</button>
+          <button type="button" class="f5-chip" data-tf="15" aria-pressed="false">15m</button>
+          <button type="button" class="f5-chip" data-ind="zz" aria-pressed="false" title="ZigZag">ZZ</button>
+          <span class="f5-chip static">Z15</span>
+          <button type="button" class="f5-chip" data-ind="fr" aria-pressed="true" title="Fractales">FR</button>
+          <span class="f5-chip static">CF</span>
+          <span class="f5-chip static">ZN</span>
+          <span class="f5-chip static">BR</span>
+          <button type="button" class="f5-chip" data-ind="al" aria-pressed="false" title="Alligator">AL</button>
+          <span class="f5-chip static on">IX</span>
+        </div>
+        <div class="f5-trade">
+          <button type="button" class="f5-buy" data-order="Buy">Buy</button>
+          <span class="f5-lot">Lote</span>
+          <button type="button" class="f5-sell" data-order="Sell">Sell</button>
+        </div>
+        <div class="f5-chart" id="f5Chart" role="img" aria-label="Gráfico ilustrativo de velas con fractales MF y mf"></div>
+        <p class="f5-ind" id="f5Ind"></p>
+      </div>
+
+      <div class="f5-card">
+        <b class="f5-h">Operaciones</b>
+        <ul class="f5-ops">
+          <li><span><em class="buy">Buy</em> EURUSD 1,07210</span><small>SL 1,07130 · TP 1,07370</small><b class="pos">+2,0 R<small>TP</small></b></li>
+          <li><span><em class="sell">Sell</em> XAUUSD 3.612,40</span><small>SL 3.628,90 · TP 3.579,40</small><b class="pos">+2,0 R<small>TP</small></b></li>
+          <li><span><em class="buy">Buy</em> XAUUSD 3.590,10</span><small>SL 3.574,60 · TP 3.621,10</small><b class="neg">−1,0 R<small>SL</small></b></li>
+        </ul>
+      </div>
+      <p class="f5-note" id="f5Note" aria-live="polite">Vista ilustrativa de F5 MF con datos ficticios. La demo no envía órdenes.</p>
     </div>
   </div>
 </section>
@@ -184,24 +195,23 @@
       <p class="lead">Tu negocio, tu dinero y tu meta.</p>
     </div>
 
-    <div class="tabs lab-tabs reveal" role="tablist" aria-label="Herramientas del laboratorio">
-      <button role="tab" id="l-pyme" aria-controls="lp-pyme" aria-selected="true">Simulador PyME</button>
-      <button role="tab" id="l-comp" aria-controls="lp-comp" aria-selected="false" tabindex="-1">Interés compuesto</button>
-      <button role="tab" id="l-goal" aria-controls="lp-goal" aria-selected="false" tabindex="-1">Meta financiera</button>
+    <div class="tabs lab-tabs reveal" role="tablist" aria-label="Tu negocio, tu dinero y tu meta">
+      <button role="tab" id="l-pyme" aria-controls="lp-pyme" aria-selected="true">Tu negocio</button>
+      <button role="tab" id="l-comp" aria-controls="lp-comp" aria-selected="false" tabindex="-1">Tu dinero</button>
+      <button role="tab" id="l-goal" aria-controls="lp-goal" aria-selected="false" tabindex="-1">Tu meta</button>
     </div>
 
-    <!-- 1 · Simulador PyME -->
     <div class="labpanel reveal" role="tabpanel" id="lp-pyme" aria-labelledby="l-pyme">
       <p class="lab-intro">¿Qué pasaría con tus costos, tu logística y tu profit si cada decisión se apoyara en datos?</p>
-      <div class="presets" role="group" aria-label="Escenarios de ejemplo">
-        <button type="button" class="preset" data-preset="online" aria-pressed="true">Tienda online</button>
-        <button type="button" class="preset" data-preset="dist" aria-pressed="false">Distribuidora</button>
-        <button type="button" class="preset" data-preset="rest" aria-pressed="false">Restaurante</button>
+      <div class="presets" role="group" aria-label="Tipo de negocio">
+        <button type="button" class="preset" data-preset="online" aria-pressed="true">Una tienda online</button>
+        <button type="button" class="preset" data-preset="dist" aria-pressed="false">Una distribuidora</button>
+        <button type="button" class="preset" data-preset="rest" aria-pressed="false">Un restaurante</button>
       </div>
       <div class="pyme">
         <form class="pyme-ctl" id="pymeForm" onsubmit="return false">
           <fieldset>
-            <legend>Tu operación</legend>
+            <legend>Hoy</legend>
             <label for="p-orders">Pedidos al mes <output id="v-orders"></output><input type="range" id="p-orders" min="100" max="4000" step="50" value="800"></label>
             <label for="p-ticket">Ticket medio <output id="v-ticket"></output><input type="range" id="p-ticket" min="10" max="600" step="5" value="60"></label>
             <label for="p-cogs">Costo del producto <output id="v-cogs"></output><input type="range" id="p-cogs" min="20" max="80" step="1" value="52"></label>
@@ -209,40 +219,30 @@
             <label for="p-fixed">Costos fijos al mes <output id="v-fixed"></output><input type="range" id="p-fixed" min="2000" max="60000" step="500" value="9000"></label>
           </fieldset>
           <fieldset class="levers">
-            <legend>Palancas de datos</legend>
+            <legend>Con datos</legend>
             <label for="p-mkt">Marketing basado en datos <output id="v-mkt"></output><input type="range" id="p-mkt" min="0" max="20" step="1" value="0"></label>
-            <label for="p-acc">Precisión del pronóstico de demanda <output id="v-acc"></output><input type="range" id="p-acc" min="40" max="95" step="1" value="60"></label>
-            <label for="p-route">Optimización de rutas <output id="v-route"></output><input type="range" id="p-route" min="0" max="25" step="1" value="0"></label>
-            <label for="p-auto">Automatización de procesos <output id="v-auto"></output><input type="range" id="p-auto" min="0" max="40" step="1" value="0"></label>
-            <button type="button" class="btn btn-line" id="pReset">Volver a “sin datos”</button>
+            <label for="p-acc">Pronóstico de demanda <output id="v-acc"></output><input type="range" id="p-acc" min="40" max="95" step="1" value="60"></label>
+            <label for="p-route">Rutas de reparto optimizadas <output id="v-route"></output><input type="range" id="p-route" min="0" max="25" step="1" value="0"></label>
+            <label for="p-auto">Procesos automatizados <output id="v-auto"></output><input type="range" id="p-auto" min="0" max="40" step="1" value="0"></label>
+            <button type="button" class="btn btn-line" id="pReset">Como estaba</button>
           </fieldset>
           <a class="pyme-sticky" href="#pymeOut"><span>Profit / mes <b id="st-profit">0 USD</b></span><span id="st-delta"></span></a>
         </form>
         <div class="pyme-out" id="pymeOut" aria-live="polite">
-          <div class="kpis">
-            <div><span>Ingresos / mes</span><b id="m-rev">0</b></div>
-            <div><span>Costos / mes</span><b id="m-cost">0</b></div>
-            <div><span>Profit / mes</span><b id="m-profit" class="gold">0</b></div>
-            <div><span>Margen neto</span><b id="m-margin">0</b></div>
-          </div>
-          <h3 class="out-h">Cuenta de resultados</h3>
+          <p class="big-line"><span>Profit del mes</span><b id="m-profit" class="gold">0</b></p>
+          <p class="sub-line"><b id="m-rev">0</b> de ingresos, <b id="m-cost">0</b> de costos y un margen de <b id="m-margin">0</b>.</p>
           <div class="pl" id="pl"></div>
-          <h3 class="out-h">Sin datos vs. con datos</h3>
           <div class="cmp" id="cmp"></div>
-          <div class="insight">
-            <span class="tag">Decisión sugerida</span>
-            <p id="insight">Con las palancas en reposo, aquí aparecerá qué decisión aportaría más.</p>
-            <p class="be" id="be"></p>
-          </div>
+          <p class="insight" id="insight">Con las palancas en reposo, aquí aparecerá qué decisión aportaría más.</p>
+          <p class="be" id="be"></p>
           <details class="how">
-            <summary>Cómo lo calculamos</summary>
-            <p>Modelo simplificado con supuestos ilustrativos, no con datos de una empresa real. El marketing basado en datos sube los pedidos en el porcentaje elegido. Con un pronóstico imperfecto se pierde un 12 % del error en merma de inventario. La optimización de rutas reduce el costo logístico en ese porcentaje. La automatización recorta esa fracción del 40 % de los costos fijos que son operativos. “Sin datos” usa las mismas cifras de operación con las palancas en su punto de partida: sin marketing basado en datos, pronóstico al 60 %, sin optimizar rutas y sin automatizar.</p>
+            <summary>Supuestos</summary>
+            <p>Modelo simplificado con supuestos ilustrativos, no con datos de una empresa real. El marketing basado en datos sube los pedidos en el porcentaje elegido. Con un pronóstico imperfecto se pierde un 12 % del error en merma de inventario. Optimizar rutas reduce el costo logístico en ese porcentaje. Automatizar recorta esa fracción del 40 % de los costos fijos que son operativos. “Sin datos” usa las mismas cifras de hoy con pronóstico al 60 % y nada más activado.</p>
           </details>
         </div>
       </div>
     </div>
 
-    <!-- 2 · Interés compuesto -->
     <div class="labpanel" role="tabpanel" id="lp-comp" aria-labelledby="l-comp" hidden>
       <div class="sim">
         <div class="sim-intro">
@@ -254,45 +254,38 @@
             <label for="s-rate">Rendimiento anual supuesto <output id="o-rate">6 %</output><input type="range" id="s-rate" min="0" max="15" step="0.5" value="6"></label>
             <label for="s-years">Años <output id="o-years">15</output><input type="range" id="s-years" min="1" max="40" step="1" value="15"></label>
           </form>
-          <button type="button" class="btn btn-line" data-lab-go="l-goal">¿Y si empiezas por la meta? ›</button>
+          <button type="button" class="link-btn" data-lab-go="l-goal">¿Y si empiezas por la meta? ›</button>
         </div>
         <div class="sim-out" aria-live="polite">
-          <div class="kpis">
-            <div><span>Valor estimado</span><b id="k-total">0 USD</b></div>
-            <div><span>Tú aportas</span><b id="k-paid">0 USD</b></div>
-            <div><span>Intereses generados</span><b id="k-int" class="gold">0 USD</b></div>
-          </div>
-          <div class="bars" id="bars" role="img" aria-label="Gráfico de barras: crecimiento anual del capital, aportes frente a intereses"></div>
+          <p class="big-line"><span>En <span id="k-years">15</span> años</span><b id="k-total" class="gold">0 USD</b></p>
+          <p class="sub-line"><b id="k-paid">0 USD</b> salen de tu bolsillo y <b id="k-int">0 USD</b> los pone el interés compuesto.</p>
+          <div class="bars" id="bars" role="img" aria-label="Barras por año: aportes frente a intereses"></div>
           <p class="legend"><span class="sw paid"></span>Aportes <span class="sw int"></span>Intereses</p>
-          <p class="note">Simulación educativa con rendimiento constante y capitalización mensual. No es una proyección ni asesoramiento financiero: los mercados reales suben y bajan.</p>
+          <p class="note">Rendimiento constante y capitalización mensual. Cálculo educativo, no asesoramiento financiero: los mercados reales suben y bajan.</p>
         </div>
       </div>
     </div>
 
-    <!-- 3 · Meta financiera -->
     <div class="labpanel" role="tabpanel" id="lp-goal" aria-labelledby="l-goal" hidden>
       <div class="sim">
         <div class="sim-intro">
           <p class="lab-intro">Empezar por el final: una meta en dinero de hoy, el aporte mensual que pide y lo que se come la inflación.</p>
           <form class="sim-form" id="goalForm" onsubmit="return false">
-            <label for="g-goal">Tu meta, en dinero de hoy <output id="og-goal"></output><input type="range" id="g-goal" min="5000" max="1000000" step="5000" value="100000"></label>
+            <label for="g-goal">La meta, en dinero de hoy <output id="og-goal"></output><input type="range" id="g-goal" min="5000" max="1000000" step="5000" value="100000"></label>
             <label for="g-years">En cuántos años <output id="og-years"></output><input type="range" id="g-years" min="1" max="40" step="1" value="15"></label>
-            <label for="g-init">Lo que ya tienes <output id="og-init"></output><input type="range" id="g-init" min="0" max="100000" step="1000" value="5000"></label>
+            <label for="g-init">Lo que ya hay <output id="og-init"></output><input type="range" id="g-init" min="0" max="100000" step="1000" value="5000"></label>
             <label for="g-rate">Rendimiento anual supuesto <output id="og-rate"></output><input type="range" id="g-rate" min="0" max="15" step="0.5" value="6"></label>
             <label for="g-infl">Inflación anual supuesta <output id="og-infl"></output><input type="range" id="g-infl" min="0" max="10" step="0.5" value="3"></label>
           </form>
         </div>
         <div class="sim-out" aria-live="polite">
-          <div class="kpis">
-            <div><span>Aporte mensual necesario</span><b id="gk-month" class="gold">0 USD</b></div>
-            <div><span>Tu meta en el futuro</span><b id="gk-nominal">0 USD</b></div>
-            <div><span>Intereses que trabajan por ti</span><b id="gk-int">0 USD</b></div>
-          </div>
+          <p class="big-line"><span>Al mes</span><b id="gk-month" class="gold">0 USD</b></p>
+          <p class="sub-line" id="goalMsg"></p>
           <div class="goal-bar" aria-hidden="true"><i id="gb-init"></i><i id="gb-paid"></i><i id="gb-int"></i></div>
-          <p class="legend"><span class="sw base"></span>Lo que ya tienes <span class="sw paid"></span>Tus aportes <span class="sw int"></span>Intereses</p>
-          <p class="goal-msg" id="goalMsg"></p>
-          <button type="button" class="btn btn-green" id="toComp">Ver el crecimiento año a año ›</button>
-          <p class="note">Aportes a fin de mes, rendimiento e inflación constantes. Es una estimación educativa, no un plan financiero.</p>
+          <p class="legend"><span class="sw base"></span>Lo que ya hay <span class="sw paid"></span>Aportes <span class="sw int"></span>Intereses</p>
+          <p class="mini">Meta en el futuro: <b id="gk-nominal">0 USD</b> · Intereses: <b id="gk-int">0 USD</b></p>
+          <button type="button" class="link-btn gold" id="toComp">Ver cómo crece año a año ›</button>
+          <p class="note">Aportes a fin de mes, rendimiento e inflación constantes. Estimación educativa, no un plan financiero.</p>
         </div>
       </div>
     </div>
@@ -375,12 +368,11 @@
   <div class="wrap">
     <img class="foot-logo" src="assets/logo-awaia.png" alt="AWAIA LLC" width="263" height="245" loading="lazy">
     <span>© <span id="year">2027</span> AWAIA LLC · Miami · <a href="mailto:info@awaiallc.com">info@awaiallc.com</a></span>
-    <span class="tag">Powered by creativity and community.</span>
-    <p class="disclaimer">AWAIA no ofrece asesoramiento financiero personalizado. Operar en mercados financieros conlleva riesgo de pérdida. Los contenidos y simulaciones de esta web son educativos.</p>
+    <p class="disclaimer">AWAIA no ofrece asesoramiento financiero personalizado. Operar en mercados financieros conlleva riesgo de pérdida. Los contenidos y cálculos de esta web son educativos.</p>
   </div>
 </footer>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

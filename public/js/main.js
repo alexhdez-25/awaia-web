@@ -112,32 +112,124 @@
   document.querySelectorAll("[data-lab]").forEach((a) => a.addEventListener("click", () => openLab(a.dataset.lab)));
   document.querySelectorAll("[data-lab-go]").forEach((b) => b.addEventListener("click", () => openLab(b.dataset.labGo, true)));
 
-  // Panel demo: escaneo y señales IA
-  const box = $("#chartBox"), scanBtn = $("#scanBtn"), sigBtn = $("#sigBtn"), scanMsg = $("#scanMsg");
-  if (box && scanBtn && sigBtn) {
-    sigBtn.addEventListener("click", () => {
-      const off = box.classList.toggle("off");
-      sigBtn.setAttribute("aria-pressed", String(!off));
-      sigBtn.textContent = off ? "Mostrar señales IA" : "Ocultar señales IA";
-    });
-    scanBtn.addEventListener("click", () => {
-      box.classList.remove("off");
-      sigBtn.setAttribute("aria-pressed", "true");
-      sigBtn.textContent = "Ocultar señales IA";
-      scanBtn.disabled = true;
-      scanMsg.textContent = "Escaneando velas…";
-      box.classList.remove("scanning"); void box.offsetWidth; box.classList.add("scanning");
-      setTimeout(() => {
-        box.classList.remove("scanning");
-        scanBtn.disabled = false;
-        scanMsg.textContent = "2 señales detectadas: posible giro alcista y posible giro bajista. Demo ilustrativa con datos ficticios.";
-      }, reduce ? 200 : 1600);
-    });
+  // Vista F5 MF: datos ficticios generados e indicadores calculados sobre ellos
+  const f5 = $("#f5");
+  if (f5) {
+    const chartEl = $("#f5Chart"), indEl = $("#f5Ind"), note = $("#f5Note");
+    const CFG = {
+      XAUUSD: { p: 3600, v: 0.0016, dec: 2, seed: 7 },
+      EURUSD: { p: 1.0716, v: 0.0006, dec: 5, seed: 3 },
+      BTCUSD: { p: 45330, v: 0.003, dec: 1, seed: 11 },
+    };
+    const S = { sym: "XAUUSD", tf: 5, show: { fr: true, al: false, zz: false }, status: { XAUUSD: true, EURUSD: true, BTCUSD: false }, stop: false };
+    const nf = (n, d) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }).format(n);
+    const rng = (seed) => { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
+    const series = (sym, tf) => {
+      const c = CFG[sym], r = rng(c.seed * 97 + tf * 13), out = [];
+      let p = c.p * (0.995 + r() * 0.01);
+      for (let i = 0; i < 100; i++) {
+        const o = p, amp = c.v * p * Math.sqrt(tf / 5);
+        const cl = o + (r() - 0.5) * 2 * amp + Math.sin(i / 8 + c.seed) * amp * 0.45;
+        const h = Math.max(o, cl) + r() * amp * 0.7, l = Math.min(o, cl) - r() * amp * 0.7;
+        out.push({ o, h, l, c: cl, v: 400 + r() * 900 + Math.abs(cl - o) / amp * 400 });
+        p = cl;
+      }
+      return out;
+    };
+    const smma = (xs, n) => { const out = []; let s = 0; xs.forEach((x, i) => { if (i < n) { s += x; out.push(i === n - 1 ? s / n : null); } else { out.push((out[i - 1] * (n - 1) + x) / n); } }); return out; };
+    const sma = (xs, n) => xs.map((_, i) => (i < n - 1 || xs[i - n + 1] == null) ? null : xs.slice(i - n + 1, i + 1).reduce((a, b) => a + b, 0) / n);
+    const rsi = (cl, n) => { let g = 0, l = 0; for (let i = 1; i <= n; i++) { const d = cl[i] - cl[i - 1]; d > 0 ? (g += d) : (l -= d); } g /= n; l /= n;
+      for (let i = n + 1; i < cl.length; i++) { const d = cl[i] - cl[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; }
+      return l === 0 ? 100 : 100 - 100 / (1 + g / l); };
+    const shift = (xs, k) => xs.map((_, i) => (i - k >= 0 ? xs[i - k] : null));
+
+    const compute = (sym, tf) => {
+      const d = series(sym, tf), med = d.map((k) => (k.h + k.l) / 2), cl = d.map((k) => k.c);
+      const jaw = shift(smma(med, 13), 8), teeth = shift(smma(med, 8), 5), lips = shift(smma(med, 5), 3);
+      const ao = sma(med, 5).map((x, i) => (x == null || sma(med, 34)[i] == null ? null : x - sma(med, 34)[i]));
+      const aoSma = sma(ao.map((x) => x), 5);
+      const L = d.length - 1;
+      const last = { ao: ao[L], ac: ao[L] - aoSma[L], rsi: rsi(cl, 14),
+        rvol: d[L].v / (d.slice(L - 20, L).reduce((a, k) => a + k.v, 0) / 20),
+        gator: lips[L] > teeth[L] && teeth[L] > jaw[L] ? "Alcista" : lips[L] < teeth[L] && teeth[L] < jaw[L] ? "Bajista" : "Dormido" };
+      return { d, jaw, teeth, lips, last };
+    };
+
+    const draw = () => {
+      const W = Math.max(280, chartEl.clientWidth), H = W < 520 ? 230 : 280, AX = 70, PAD = 22, N = 60;
+      const { d, jaw, teeth, lips, last } = compute(S.sym, S.tf), dec = CFG[S.sym].dec;
+      const off = d.length - N, v = d.slice(off);
+      let lo = Math.min(...v.map((k) => k.l)), hi = Math.max(...v.map((k) => k.h));
+      const padY = (hi - lo) * 0.14; lo -= padY; hi += padY;
+      const cw = (W - AX - 8) / N, y = (p) => PAD + (1 - (p - lo) / (hi - lo)) * (H - PAD * 2 - 20), x = (i) => 8 + i * cw + cw / 2;
+      let g = "";
+      const lastY = y(v[N - 1].c);
+      for (let t = 0; t < 4; t++) { const p = lo + ((hi - lo) * (t + 0.5)) / 4, yy = y(p);
+        g += '<line x1="8" x2="' + (W - AX) + '" y1="' + yy + '" y2="' + yy + '" stroke="#e1e5ee"/>' +
+             (Math.abs(yy - lastY) < 18 ? "" : '<text x="' + (W - AX + 8) + '" y="' + (yy + 4) + '" class="ax">' + nf(p, dec) + "</text>"); }
+      v.forEach((k, i) => { const up = k.c >= k.o, col = up ? "#0f7b55" : "#c4283f", bw = Math.max(2, cw * 0.6);
+        g += '<line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + y(k.h) + '" y2="' + y(k.l) + '" stroke="' + col + '" stroke-width="1.2"/>' +
+             '<rect x="' + (x(i) - bw / 2) + '" y="' + y(Math.max(k.o, k.c)) + '" width="' + bw + '" height="' + Math.max(1, Math.abs(y(k.o) - y(k.c))) + '" fill="' + col + '"/>'; });
+      if (S.show.al) [[jaw, "#1e4aa8"], [teeth, "#c4283f"], [lips, "#0f7b55"]].forEach(([line, col]) => {
+        const pts = line.slice(off).map((p, i) => (p == null ? null : x(i) + "," + y(p))).filter(Boolean).join(" ");
+        g += '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.6" opacity=".85"/>'; });
+      // fractales: MF (extremo en ±10 velas) y mf (extremo en ±4)
+      const fr = [];
+      for (let i = off + 2; i < d.length - 2; i++) {
+        const isUp = [-2, -1, 1, 2].every((k) => d[i].h > d[i + k].h), isDn = [-2, -1, 1, 2].every((k) => d[i].l < d[i + k].l);
+        const win = (w, f) => d.slice(Math.max(0, i - w), Math.min(d.length, i + w + 1)).every((k) => f(k));
+        if (isUp && win(4, (k) => k.h <= d[i].h)) fr.push({ i: i - off, p: d[i].h, up: true, big: win(10, (k) => k.h <= d[i].h) });
+        if (isDn && win(4, (k) => k.l >= d[i].l)) fr.push({ i: i - off, p: d[i].l, up: false, big: win(10, (k) => k.l >= d[i].l) });
+      }
+      if (S.show.zz && fr.length > 1) {
+        const zz = []; fr.forEach((f) => { const prev = zz[zz.length - 1]; if (!prev || prev.up !== f.up) zz.push(f); else if (f.up ? f.p > prev.p : f.p < prev.p) zz[zz.length - 1] = f; });
+        g += '<polyline points="' + zz.map((f) => x(f.i) + "," + y(f.p)).join(" ") + '" fill="none" stroke="#3b46e0" stroke-width="1.8" stroke-dasharray="5 4"/>';
+      }
+      if (S.show.fr) fr.forEach((f) => { const r = f.big ? 13 : 10, cy = f.up ? y(f.p) - r - 6 : y(f.p) + r + 6;
+        g += '<circle cx="' + x(f.i) + '" cy="' + cy + '" r="' + r + '" fill="' + (f.big ? "#6d3bd8" : "#1b2230") + '"/><text x="' + x(f.i) + '" y="' + (cy + 4) + '" class="fr' + (f.big ? " big" : "") + '">' + (f.big ? "MF" : "mf") + "</text>"; });
+      const lc = v[N - 1].c, ly = y(lc);
+      g += '<line x1="8" x2="' + (W - AX) + '" y1="' + ly + '" y2="' + ly + '" stroke="#3b46e0" stroke-width="1.2"/><rect x="' + (W - AX + 2) + '" y="' + (ly - 11) + '" width="' + (AX - 4) + '" height="22" rx="5" fill="#3b46e0"/><text x="' + (W - AX / 2) + '" y="' + (ly + 4) + '" class="lbl">' + nf(lc, dec) + "</text>";
+      const end = 12 * 60 + 10;
+      for (let t = 0; t < 4; t++) { const i = Math.round(((t + 0.5) * N) / 4), mins = end - (N - 1 - i) * S.tf, hh = Math.floor(((mins % 1440) + 1440) % 1440 / 60), mm = ((mins % 60) + 60) % 60;
+        g += '<text x="' + x(i) + '" y="' + (H - 4) + '" class="ax mid">' + String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0") + "</text>"; }
+      chartEl.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" aria-hidden="true">' + g + "</svg>";
+      const aoD = Math.max(0, dec - 1);
+      indEl.innerHTML = [["Alligator", last.gator], ["AO", nf(last.ao, aoD)], ["AC", nf(last.ac, aoD)], ["RSI", Math.round(last.rsi)], ["RVOL", nf(last.rvol, 2)]]
+        .map(([k, val]) => "<span>" + k + " <b>" + val + "</b></span>").join("");
+      Object.keys(CFG).forEach((s) => { const sd = series(s, S.tf); f5.querySelector('[data-px="' + s + '"]').textContent = nf(sd[sd.length - 1].c, CFG[s].dec); });
+    };
+
+    const paintStatus = () => {
+      f5.querySelectorAll(".f5-sym").forEach((b) => { const on = !S.stop && S.status[b.dataset.sym]; const em = b.querySelector(".st"); em.textContent = on ? "Activo" : "Pausa"; em.classList.toggle("on", on); });
+      const sw = $("#f5Status"), on = !S.stop && S.status[S.sym];
+      sw.setAttribute("aria-checked", String(on)); sw.disabled = S.stop;
+      $("#f5Stop").setAttribute("aria-checked", String(S.stop));
+    };
+    f5.querySelectorAll(".f5-sym").forEach((b) => b.addEventListener("click", () => {
+      S.sym = b.dataset.sym;
+      f5.querySelectorAll(".f5-sym").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      $("#f5Sym").textContent = S.sym; paintStatus(); draw();
+    }));
+    f5.querySelectorAll("[data-tf]").forEach((b) => b.addEventListener("click", () => {
+      S.tf = +b.dataset.tf; f5.querySelectorAll("[data-tf]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); draw();
+    }));
+    f5.querySelectorAll("[data-ind]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.ind; S.show[k] = !S.show[k]; b.setAttribute("aria-pressed", String(S.show[k])); draw();
+    }));
+    $("#f5Status").addEventListener("click", () => { if (S.stop) return; S.status[S.sym] = !S.status[S.sym]; paintStatus();
+      note.textContent = S.sym + (S.status[S.sym] ? " activo: el sistema vigila señales." : " en pausa: el sistema no busca entradas."); });
+    $("#f5Stop").addEventListener("click", () => { S.stop = !S.stop; paintStatus();
+      note.textContent = S.stop ? "Todo detenido: ningún instrumento opera hasta reactivarlo." : "Sistema reanudado con el estado anterior de cada instrumento."; });
+    f5.querySelectorAll("[data-order]").forEach((b) => b.addEventListener("click", () => {
+      note.textContent = "Demo: la orden " + b.dataset.order + " no se envía. En F5 MF cada orden va a MT5 con su SL y su TP.";
+    }));
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => draw()); ro.observe(chartEl); } else addEventListener("resize", draw);
+    paintStatus(); draw();
   }
 
   // Simulador de interés compuesto (capitalización mensual)
   const fmt = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
-  const usd = (n) => fmt.format(Math.round(n)) + " USD";
+  const usd = (n) => fmt.format(Math.round(n)) + "\u00a0USD";
   const sim = { init: $("#s-init"), month: $("#s-month"), rate: $("#s-rate"), years: $("#s-years") };
   const bars = $("#bars");
   const calc = () => {
@@ -147,6 +239,7 @@
     $("#o-month").textContent = usd(M);
     $("#o-rate").textContent = String(+sim.rate.value).replace(".", ",") + " %";
     $("#o-years").textContent = String(Y);
+    const ky = $("#k-years"); if (ky) ky.textContent = String(Y);
     let bal = P, paid = P;
     const rows = [];
     for (let y = 1; y <= Y; y++) {
@@ -178,7 +271,7 @@
       rest:   { orders: 2400, ticket: 28, cogs: 34, log: 1.5, fixed: 26000 },
     };
     const LEVER_NAMES = { mkt: "el marketing basado en datos", acc: "un mejor pronóstico de demanda", route: "optimizar las rutas de reparto", auto: "automatizar procesos" };
-    const money = (n) => (n < 0 ? "−" : "") + fmt.format(Math.round(Math.abs(n))) + " USD";
+    const money = (n) => (n < 0 ? "−" : "") + fmt.format(Math.round(Math.abs(n))) + "\u00a0USD";
     const val = (o) => Object.fromEntries(Object.entries(F).map(([k, el]) => [k, +el.value]));
 
     const model = (v) => {
@@ -206,9 +299,9 @@
       q("v-cogs").textContent = v.cogs + " % de la venta";
       q("v-log").textContent = (v.log % 1 ? v.log.toFixed(1).replace(".", ",") : v.log) + " USD";
       q("v-fixed").textContent = money(v.fixed);
-      q("v-mkt").textContent = "+" + v.mkt + " % pedidos";
+      q("v-mkt").textContent = v.mkt ? "+" + v.mkt + " % pedidos" : "0 %";
       q("v-acc").textContent = v.acc + " %";
-      q("v-route").textContent = "−" + v.route + " % km";
+      q("v-route").textContent = v.route ? "−" + v.route + " % km" : "0 %";
       q("v-auto").textContent = v.auto + " %";
 
       const m = model(v);
@@ -216,7 +309,7 @@
       q("m-rev").textContent = money(m.rev);
       q("m-cost").textContent = money(m.cost);
       const mp = q("m-profit"); mp.textContent = money(m.profit); mp.className = m.profit < 0 ? "neg" : "gold";
-      q("m-margin").textContent = (m.rev ? (m.profit / m.rev) * 100 : 0).toFixed(1).replace(".", ",") + " %";
+      q("m-margin").textContent = (m.rev ? (m.profit / m.rev) * 100 : 0).toFixed(1).replace(".", ",") + "\u00a0%";
 
       const R = Math.max(m.rev, 1);
       $("#pl").innerHTML =
